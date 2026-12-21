@@ -6,92 +6,160 @@
 <title>孕期紀錄</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<meta name="theme-color" content="#f5f5f3">
+<meta name="theme-color" content="#FFF6F0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="孕期紀錄">
 <style>
 :root {
-  --bg: #f5f5f3; --card: #ffffff; --text: #1a1a1a; --muted: #6b6b6b;
-  --border: #d8d8d4; --primary: #1a1a1a; --primary-text: #ffffff;
-  --danger: #A32D2D; --ok: #3B6D11; --coral: #D85A30; --blue: #378ADD;
-  --grid: #d8d8d4;
+  --bg: #FFF6F0;
+  --card: #FFFFFF;
+  --text: #3D2B2E;
+  --muted: #8A7478;
+  --border: #F3DCD6;
+  --input: #FFFBF8;
+  --primary: #F7A8A4;
+  --primary-text: #3D2326;
+  --ghost: #FFF0EB;
+  --mint: #8FD6C1;
+  --mint-text: #1F4D42;
+  --mint-soft: #D9F2EA;
+  --sys: #F28C6B;
+  --dia: #7FB3E6;
+  --danger: #8A3B2A;
+  --danger-soft: #FDE3DC;
+  --ok: #1F4D42;
+  --grid: #F3DCD6;
+  --shadow: 0 1px 3px rgba(120, 80, 80, 0.06);
 }
 body.night {
-  --bg: #121212; --card: #1e1e1e; --text: #f5f5f5; --muted: #bdbdbd;
-  --border: #4a4a4a; --primary: #f5f5f5; --primary-text: #121212;
-  --danger: #F09595; --ok: #97C459; --coral: #F0997B; --blue: #85B7EB;
-  --grid: #4a4a4a;
+  --bg: #2A2326;
+  --card: #3A3034;
+  --text: #F5ECEA;
+  --muted: #BFAFB3;
+  --border: #4A3E43;
+  --input: #2A2326;
+  --primary: #F7A8A4;
+  --primary-text: #3D2326;
+  --ghost: #3A3034;
+  --mint: #8FD6C1;
+  --mint-text: #1F4D42;
+  --mint-soft: #2F4A42;
+  --sys: #F28C6B;
+  --dia: #7FB3E6;
+  --danger: #F7B5A6;
+  --danger-soft: #4D3530;
+  --ok: #A8E6D0;
+  --grid: #4A3E43;
+  --shadow: none;
   color-scheme: dark;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; background: var(--bg); color: var(--text); }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  font-size: 16px; line-height: 1.6;
+  font-size: 15px; line-height: 1.6;
   padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;
   min-height: 100vh;
+  transition: background 0.2s, color 0.2s;
 }
-main { max-width: 560px; margin: 0 auto; padding: 12px; }
+main { max-width: 560px; margin: 0 auto; padding: 12px 14px 24px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.app-title { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 18px; font-weight: 500; margin: 4px 0 12px; }
+.app-title svg { width: 20px; height: 20px; fill: var(--sys); }
 .toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-.pill { min-height: 44px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 16px; }
-.pill[aria-pressed="true"] { background: var(--primary); color: var(--primary-text); border-color: transparent; }
-.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
-.sec { font-size: 18px; font-weight: 500; margin: 0 0 8px; }
-.muted { color: var(--muted); font-size: 14px; margin: 0; }
-.big { font-size: 64px; font-weight: 500; line-height: 1.1; text-align: center; margin: 8px 0; font-variant-numeric: tabular-nums; }
+.pill-toggle {
+  min-height: 42px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--card); color: var(--text); font-size: 15px; font-family: inherit; cursor: pointer;
+}
+.pill-toggle[aria-pressed="true"] { background: var(--primary); color: var(--primary-text); border-color: transparent; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+  padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow);
+}
+.head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.icon svg { width: 17px; height: 17px; }
+.ic-fetal { background: var(--mint-soft); color: var(--mint-text); }
+.ic-fetal svg { fill: var(--mint-text); }
+.ic-bp { background: var(--danger-soft); color: var(--danger); }
+.ic-bp svg { fill: var(--danger); }
+.sec { font-size: 17px; font-weight: 500; margin: 0; }
+.muted { color: var(--muted); font-size: 13px; margin: 0; line-height: 1.6; }
+.big { font-size: 60px; font-weight: 500; line-height: 1.1; text-align: center; margin: 6px 0; font-variant-numeric: tabular-nums; }
 .btn {
-  display: block; width: 100%; min-height: 52px; font-size: 18px; font-weight: 500;
-  border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--text);
-  margin-bottom: 10px; cursor: pointer;
+  display: block; width: 100%; min-height: 50px; border-radius: 999px; border: none;
+  font-size: 16px; font-weight: 500; font-family: inherit; margin-bottom: 8px; cursor: pointer;
 }
-.btn.primary { background: var(--primary); color: var(--primary-text); border-color: transparent; }
-.btn:disabled { opacity: 0.4; }
-.btn.small { min-height: 44px; font-size: 16px; width: auto; padding: 0 16px; margin: 0; }
-label.lbl { display: block; font-size: 15px; color: var(--muted); margin: 10px 0 4px; }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btn-main { background: var(--primary); color: var(--primary-text); }
+.btn-mint { background: var(--mint); color: var(--mint-text); }
+.btn-ghost { background: var(--ghost); color: var(--text); border: 1px solid var(--border); }
+.btn-small { display: inline-block; width: auto; min-height: 36px; padding: 0 14px; margin: 0; font-size: 14px; }
+label.lbl { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
 input[type="number"], input[type="datetime-local"] {
-  width: 100%; min-height: 48px; font-size: 18px; padding: 0 12px;
-  border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text);
-  -webkit-appearance: none; appearance: none;
+  width: 100%; min-height: 46px; font-size: 17px; padding: 0 12px;
+  border: 1px solid var(--border); border-radius: 14px; background: var(--input); color: var(--text);
+  -webkit-appearance: none; appearance: none; font-family: inherit;
 }
-.err { color: var(--danger); font-size: 15px; min-height: 1.4em; margin: 8px 0 0; }
-.ok { color: var(--ok); font-size: 15px; min-height: 1.4em; margin: 8px 0 0; }
+.err { color: var(--danger); font-size: 14px; min-height: 1.4em; margin: 8px 0 0; }
+.ok { color: var(--ok); font-size: 14px; min-height: 1.4em; margin: 8px 0 0; }
+.warn-box { background: var(--danger-soft); color: var(--danger); border-radius: 14px; padding: 8px 12px; font-size: 13px; margin-top: 10px; display: none; }
+.warn-box.show { display: block; }
 .hist { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 0; border-top: 1px solid var(--border); }
+.hist:first-of-type { border-top: none; }
 .hist .title { font-weight: 500; }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tag { font-size: 12px; padding: 3px 10px; border-radius: 999px; margin-right: 6px; white-space: nowrap; }
+.t-fetal { background: var(--mint-soft); color: var(--mint-text); }
+.t-bp { background: var(--danger-soft); color: var(--danger); }
 .chart svg { width: 100%; height: auto; display: block; }
-body.big { font-size: 20px; }
-body.big .sec { font-size: 22px; }
-body.big .btn { min-height: 68px; font-size: 22px; }
-body.big input[type="number"], body.big input[type="datetime-local"] { min-height: 60px; font-size: 22px; }
-body.big .muted, body.big label.lbl { font-size: 17px; }
-body.big .hist .title { font-size: 19px; }
+.legend { display: flex; gap: 14px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+body.big { font-size: 19px; }
+body.big .sec, body.big .app-title { font-size: 21px; }
+body.big .btn { min-height: 64px; font-size: 21px; }
+body.big input[type="number"], body.big input[type="datetime-local"] { min-height: 58px; font-size: 21px; }
+body.big .muted, body.big label.lbl { font-size: 16px; }
+body.big .hist .title { font-size: 18px; }
 body.big .big { font-size: 80px; }
 </style>
 </head>
 <body>
 <main>
-  <h1 class="sr-only">孕期胎動與血壓紀錄</h1>
+  <h1 class="app-title">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.9 2.6 5.5 6 5.1c2.1-.2 3.9 1 6 3.2 2.1-2.2 3.9-3.4 6-3.2 3.4.4 5.1 3.8 3.6 6.8C19.5 16.4 12 21 12 21z"/></svg>
+    孕期紀錄
+  </h1>
 
   <div class="toolbar">
-    <button class="pill" id="t-night" aria-pressed="false">夜間模式</button>
-    <button class="pill" id="t-big" aria-pressed="false">大字模式</button>
+    <button class="pill-toggle" id="t-night" aria-pressed="false">夜間模式</button>
+    <button class="pill-toggle" id="t-big" aria-pressed="false">大字模式</button>
   </div>
 
   <section class="card" aria-labelledby="fm-title">
-    <p class="sec" id="fm-title">胎動計數</p>
+    <div class="head">
+      <div class="icon ic-fetal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.9 2.6 5.5 6 5.1c2.1-.2 3.9 1 6 3.2 2.1-2.2 3.9-3.4 6-3.2 3.4.4 5.1 3.8 3.6 6.8C19.5 16.4 12 21 12 21z"/></svg>
+      </div>
+      <p class="sec" id="fm-title">胎動計數</p>
+    </div>
     <p class="muted" id="fm-status">目標：2 小時內 10 次</p>
     <div class="big" id="fm-count">0</div>
     <p class="muted" id="fm-times" style="text-align:center; min-height:1.4em"></p>
-    <button class="btn primary" id="fm-start">開始計數</button>
-    <button class="btn" id="fm-tap" disabled>+1 胎動</button>
-    <button class="btn" id="fm-stop" disabled>結束並儲存</button>
+    <div style="height:10px"></div>
+    <button class="btn btn-main" id="fm-start">開始計數</button>
+    <button class="btn btn-mint" id="fm-tap" disabled>+1 胎動</button>
+    <button class="btn btn-ghost" id="fm-stop" disabled>結束並儲存</button>
     <p class="ok" id="fm-msg" aria-live="polite" aria-atomic="true"></p>
   </section>
 
   <section class="card" aria-labelledby="bp-title">
-    <p class="sec" id="bp-title">血壓紀錄</p>
+    <div class="head">
+      <div class="icon ic-bp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5S5.5 9.6 5.5 14.3a6.5 6.5 0 0 0 13 0C18.5 9.6 12 2.5 12 2.5z"/></svg>
+      </div>
+      <p class="sec" id="bp-title">血壓紀錄</p>
+    </div>
     <label class="lbl" for="bp-sys">收縮壓 (mmHg)</label>
     <input type="number" id="bp-sys" inputmode="numeric">
     <label class="lbl" for="bp-dia">舒張壓 (mmHg)</label>
@@ -101,34 +169,37 @@ body.big .big { font-size: 80px; }
     <label class="lbl" for="bp-time">量測時間</label>
     <input type="datetime-local" id="bp-time">
     <div style="height:12px"></div>
-    <button class="btn primary" id="bp-save">儲存血壓</button>
-    <button class="btn" id="bp-now">改為現在時間</button>
+    <button class="btn btn-main" id="bp-save">儲存血壓</button>
+    <button class="btn btn-ghost" id="bp-now">改為現在時間</button>
     <p class="err" id="bp-err" aria-live="polite" aria-atomic="true"></p>
+    <div class="warn-box" id="bp-warn" role="alert">血壓偏高，請儘速聯絡醫師或產檢醫療單位。</div>
   </section>
 
   <section class="card" aria-labelledby="trend-title">
-    <p class="sec" id="trend-title">血壓趨勢</p>
+    <p class="sec" id="trend-title" style="margin-bottom:10px">血壓趨勢</p>
     <div id="chart" class="chart"></div>
-    <p class="muted" style="margin-top:8px">
-      <span style="color:var(--coral)">■</span> 收縮壓　<span style="color:var(--blue)">■</span> 舒張壓　虛線為 140/90 mmHg
-    </p>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--sys)"></span>收縮壓</span>
+      <span><span class="dot" style="background:var(--dia)"></span>舒張壓</span>
+      <span>虛線為 140/90 mmHg</span>
+    </div>
   </section>
 
   <section class="card" aria-labelledby="hist-title">
-    <p class="sec" id="hist-title">歷史紀錄</p>
+    <p class="sec" id="hist-title" style="margin-bottom:4px">歷史紀錄</p>
     <div id="history"></div>
   </section>
 
   <section class="card" aria-labelledby="backup-title">
-    <p class="sec" id="backup-title">資料備份</p>
+    <p class="sec" id="backup-title" style="margin-bottom:8px">資料備份</p>
     <p class="muted" style="margin-bottom:12px">資料只存在這支手機中。建議定期匯出備份，換手機或資料遺失時可以匯入還原。</p>
-    <button class="btn" id="export">匯出備份檔</button>
-    <label class="btn" for="import-file" style="display:block; text-align:center; line-height:52px; cursor:pointer">匯入備份檔</label>
+    <button class="btn btn-ghost" id="export">匯出備份檔</button>
+    <label class="btn btn-ghost" for="import-file" style="display:block; text-align:center; line-height:50px; cursor:pointer">匯入備份檔</label>
     <input type="file" id="import-file" accept="application/json,.json" hidden>
     <p class="ok" id="backup-msg" aria-live="polite" aria-atomic="true"></p>
   </section>
 
-  <p class="muted" id="storage-note" style="text-align:center; margin-bottom:24px"></p>
+  <p class="muted" id="storage-note" style="text-align:center; margin-bottom:12px"></p>
 </main>
 
 <script>
@@ -217,16 +288,20 @@ body.big .big { font-size: 80px; }
       var left = make('div');
       var title = make('div', { class: 'title' });
       var sub = make('div', { class: 'muted' });
+      var tag = make('span', { class: 'tag ' + (r.type === 'fetal' ? 't-fetal' : 't-bp') });
       if (r.type === 'fetal') {
+        tag.textContent = '胎動';
         title.textContent = '胎動 ' + r.count + ' 次';
         sub.textContent = md(r.start) + ' ' + hm(r.start) + ' 至 ' + hm(r.end) + '（' + r.duration + '）';
       } else {
+        tag.textContent = '血壓';
         title.textContent = '血壓 ' + r.sys + '/' + r.dia + ' mmHg';
         sub.textContent = fmtDT(r.time) + (r.pulse ? '　脈搏 ' + r.pulse : '');
       }
+      title.insertBefore(tag, title.firstChild);
       left.appendChild(title);
       left.appendChild(sub);
-      var del = make('button', { class: 'btn small', 'aria-label': '刪除這筆紀錄' });
+      var del = make('button', { class: 'btn btn-ghost btn-small', 'aria-label': '刪除這筆紀錄' });
       del.textContent = '刪除';
       del.onclick = function () {
         if (!confirm('確定刪除這筆紀錄？')) return;
@@ -261,7 +336,7 @@ body.big .big { font-size: 80px; }
       t.textContent = String(v);
       svg.appendChild(t);
     });
-    [['sys', 'var(--coral)'], ['dia', 'var(--blue)']].forEach(function (s) {
+    [['sys', 'var(--sys)'], ['dia', 'var(--dia)']].forEach(function (s) {
       var key = s[0], color = s[1];
       var d = pts.map(function (p, i) { return x(i) + ',' + y(p[key]); }).join(' ');
       svg.appendChild(svgEl('polyline', { points: d, fill: 'none', stroke: color, 'stroke-width': '2.5', 'stroke-linejoin': 'round' }));
@@ -332,6 +407,8 @@ body.big .big { font-size: 80px; }
 
   el('bp-save').onclick = function () {
     var err = el('bp-err');
+    var warn = el('bp-warn');
+    warn.classList.remove('show');
     var sysRaw = el('bp-sys').value, diaRaw = el('bp-dia').value, pulseRaw = el('bp-pulse').value;
     if (sysRaw === '' || diaRaw === '') { err.textContent = '請輸入收縮壓與舒張壓'; return; }
     var sys = Math.round(Number(sysRaw)), dia = Math.round(Number(diaRaw));
@@ -351,6 +428,7 @@ body.big .big { font-size: 80px; }
     el('bp-pulse').value = '';
     bpTime.value = localInput(new Date());
     err.textContent = '已儲存血壓紀錄';
+    if (sys >= 140 || dia >= 90) warn.classList.add('show');
     refresh();
   };
 
